@@ -4,9 +4,9 @@ import { Page, IssueCategory, IssueStatus, IssuePriority } from '../types';
 import { getSchemeSuggestion } from '../services/suggestionService';
 import { Card, Button, StatusBadge } from './shared';
 import {
-  ElectricityIcon, WaterIcon, HospitalIcon, SchoolIcon, RoadsIcon, OtherIcon,
-  BookOpenIcon, VideoCameraIcon, DesktopComputerIcon,
-  MOCK_SCHEMES, MOCK_POSTS, MOCK_NOTICES, MOCK_VILLAGES, MOCK_QUIZ_QUESTIONS, MOCK_SHIKSHA_POSTS, MOCK_GYAN_GANGA_RESOURCES
+    ElectricityIcon, WaterIcon, HospitalIcon, SchoolIcon, RoadsIcon, OtherIcon,
+    BookOpenIcon, VideoCameraIcon, DesktopComputerIcon,
+    MOCK_SCHEMES, MOCK_POSTS, MOCK_NOTICES, MOCK_VILLAGES, MOCK_QUIZ_QUESTIONS, MOCK_SHIKSHA_POSTS, MOCK_GYAN_GANGA_RESOURCES
 } from '../constants';
 
 const categoryIcons: Record<IssueCategory, React.ReactElement> = {
@@ -35,12 +35,12 @@ export const LoginPage = ({ onLogin }: { onLogin: () => void }) => {
 
     return (
         <div className="min-h-screen bg-brand-offwhite flex flex-col items-center justify-center p-4">
-             <div className="text-center mb-8">
+            <div className="text-center mb-8">
                 <h1 className="flex items-center justify-center space-x-2">
                     <span className="text-5xl font-bold text-brand-green">ग्राम</span>
                     <span className="text-4xl font-semibold text-brand-brown">Vaani</span>
                 </h1>
-                <p className="text-lg text-gray-600 mt-2">Empowering Rural Communities</p>
+                <p className="text-lg text-gray-600 mt-2">Empowering Rural Communities 🌱</p>
             </div>
             <Card className="w-full max-w-sm">
                 <h2 className="text-2xl font-bold text-center text-brand-brown mb-6">Login</h2>
@@ -124,7 +124,7 @@ export const IssueReporterPage = ({ issues, setIssues }: { issues: Issue[], setI
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        if(!title || !description) {
+        if (!title || !description) {
             alert("Please fill in all fields.");
             return;
         }
@@ -147,9 +147,9 @@ export const IssueReporterPage = ({ issues, setIssues }: { issues: Issue[], setI
         setDescription('');
         setSuggestion(null);
     };
-    
+
     const handleUpvote = (id: number) => {
-        setIssues(issues.map(issue => issue.id === id ? {...issue, upvotes: issue.upvotes + 1} : issue));
+        setIssues(issues.map(issue => issue.id === id ? { ...issue, upvotes: issue.upvotes + 1 } : issue));
     };
 
     return (
@@ -190,20 +190,20 @@ export const IssueReporterPage = ({ issues, setIssues }: { issues: Issue[], setI
                             <Card key={issue.id}>
                                 <div className="flex flex-col sm:flex-row justify-between sm:items-start">
                                     <div className="flex-1">
-                                      <div className="flex items-center mb-2">
-                                        <div className="mr-3">{categoryIcons[issue.category]}</div>
-                                        <h3 className="text-lg font-bold text-gray-800">{issue.title}</h3>
-                                      </div>
-                                      <p className="text-sm text-gray-500 mb-2">Ticket: {issue.ticket} | Village: {issue.village}</p>
-                                      <p className="text-gray-600 mb-3">{issue.description}</p>
-                                      <StatusBadge status={issue.status} />
+                                        <div className="flex items-center mb-2">
+                                            <div className="mr-3">{categoryIcons[issue.category]}</div>
+                                            <h3 className="text-lg font-bold text-gray-800">{issue.title}</h3>
+                                        </div>
+                                        <p className="text-sm text-gray-500 mb-2">Ticket: {issue.ticket} | Village: {issue.village}</p>
+                                        <p className="text-gray-600 mb-3">{issue.description}</p>
+                                        <StatusBadge status={issue.status} />
                                     </div>
                                     <div className="mt-4 sm:mt-0 sm:ml-4 flex flex-col items-center justify-center">
-                                      <Button variant="ghost" onClick={() => handleUpvote(issue.id)}>
-                                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" /></svg>
-                                      </Button>
-                                      <span className="text-xl font-bold text-brand-green">{issue.upvotes}</span>
-                                      <span className="text-xs text-gray-500">Upvotes</span>
+                                        <Button variant="ghost" onClick={() => handleUpvote(issue.id)}>
+                                            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" /></svg>
+                                        </Button>
+                                        <span className="text-xl font-bold text-brand-green">{issue.upvotes}</span>
+                                        <span className="text-xs text-gray-500">Upvotes</span>
                                     </div>
                                 </div>
                             </Card>
@@ -262,13 +262,13 @@ export const SchemesHubPage = () => {
             </div>
 
             {selectedScheme && (
-                <div 
+                <div
                     className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4"
                     onClick={() => setSelectedScheme(null)}
                     aria-modal="true"
                     role="dialog"
                 >
-                    <div 
+                    <div
                         className="bg-white rounded-lg shadow-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto p-6 md:p-8"
                         onClick={(e) => e.stopPropagation()} // Prevent closing modal when clicking inside
                     >
@@ -277,15 +277,15 @@ export const SchemesHubPage = () => {
                                 {selectedScheme.icon}
                                 <h2 className="text-3xl font-bold text-brand-green">{selectedScheme.title}</h2>
                             </div>
-                            <button 
-                                onClick={() => setSelectedScheme(null)} 
+                            <button
+                                onClick={() => setSelectedScheme(null)}
                                 className="text-gray-500 hover:text-gray-800 transition-colors"
                                 aria-label="Close modal"
                             >
                                 <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
                             </button>
                         </div>
-                        
+
                         <div className="space-y-8">
                             <section>
                                 <h3 className="text-xl font-bold text-brand-brown mb-3 border-b border-gray-100 pb-2">About the Scheme</h3>
@@ -323,7 +323,7 @@ export const SchemesHubPage = () => {
                             {selectedScheme.documents && (selectedScheme.documents.mandatory.length > 0 || (selectedScheme.documents.optional && selectedScheme.documents.optional.length > 0)) && (
                                 <section>
                                     <h3 className="text-xl font-bold text-brand-brown mb-3 border-b border-gray-100 pb-2">Required Documents</h3>
-                                    
+
                                     {selectedScheme.documents.mandatory.length > 0 && (
                                         <div className="mb-4">
                                             <h4 className="font-semibold text-gray-800 mb-2">Mandatory:</h4>
@@ -337,7 +337,7 @@ export const SchemesHubPage = () => {
                                             </ul>
                                         </div>
                                     )}
-                                    
+
                                     {selectedScheme.documents.optional && selectedScheme.documents.optional.length > 0 && (
                                         <div>
                                             <h4 className="font-semibold text-gray-800 mb-2">If Applicable:</h4>
@@ -378,9 +378,9 @@ export const SchemesHubPage = () => {
 
                             <section className="pt-6 border-t border-gray-200 text-center sm:text-left">
                                 {selectedScheme.url ? (
-                                    <a 
-                                        href={selectedScheme.url} 
-                                        target="_blank" 
+                                    <a
+                                        href={selectedScheme.url}
+                                        target="_blank"
                                         rel="noopener noreferrer"
                                         className="inline-block w-full sm:w-auto"
                                     >
@@ -419,7 +419,7 @@ export const EShikshaPage = () => {
 
         setSelectedAnswer(option);
         setIsEvaluated(true);
-        
+
         if (option === MOCK_QUIZ_QUESTIONS[currentQuestionIndex].correctAnswer) {
             setScore(prev => prev + 1);
         }
@@ -447,7 +447,7 @@ export const EShikshaPage = () => {
     const currentQuizQuestion = MOCK_QUIZ_QUESTIONS[currentQuestionIndex];
     const totalQuestions = MOCK_QUIZ_QUESTIONS.length;
     const percentage = Math.round((score / totalQuestions) * 100);
-    
+
     let resultMessage = "";
     if (percentage >= 80) resultMessage = "Excellent!";
     else if (percentage >= 60) resultMessage = "Good Job!";
@@ -488,69 +488,69 @@ export const EShikshaPage = () => {
                     <h2 className="text-3xl font-bold text-brand-green mb-8">Aaj Ka Sawal - Daily Quiz</h2>
                     <Card>
                         {!quizFinished ? (
-                        <>
-                            <div className="flex justify-between items-center mb-4">
-                                <span className="text-sm font-semibold text-gray-500">Question {currentQuestionIndex + 1} of {totalQuestions}</span>
-                                <span className="text-sm font-semibold text-brand-green">Score: {score}</span>
-                            </div>
-                            <h3 className="text-lg font-semibold text-gray-800 mb-4">{currentQuizQuestion.question}</h3>
-                            <div className="space-y-3">
-                                {currentQuizQuestion.options.map(option => {
-                                    let btnClass = 'bg-white border-gray-300 hover:border-brand-yellow hover:bg-yellow-50 text-gray-800';
-                                    
-                                    if (isEvaluated) {
-                                        if (option === currentQuizQuestion.correctAnswer) {
-                                            btnClass = 'bg-green-100 border-green-500 text-green-800 font-semibold';
-                                        } else if (option === selectedAnswer) {
-                                            btnClass = 'bg-red-100 border-red-500 text-red-800 font-semibold';
-                                        } else {
-                                            btnClass = 'bg-white border-gray-300 text-gray-500 opacity-60';
-                                        }
-                                    } else if (selectedAnswer === option) {
-                                        btnClass = 'bg-brand-yellow border-brand-brown font-semibold';
-                                    }
-
-                                    return (
-                                        <button 
-                                            key={option} 
-                                            onClick={() => handleAnswerSelect(option)}
-                                            disabled={isEvaluated}
-                                            className={`block w-full text-left p-3 rounded-lg border-2 transition-all duration-200 ${btnClass} ${isEvaluated ? 'cursor-default' : 'cursor-pointer'}`}
-                                        >
-                                            <div className="flex justify-between items-center">
-                                                <span>{option}</span>
-                                                {isEvaluated && option === currentQuizQuestion.correctAnswer && (
-                                                    <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
-                                                )}
-                                                {isEvaluated && option === selectedAnswer && option !== currentQuizQuestion.correctAnswer && (
-                                                    <svg className="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                                                )}
-                                            </div>
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                            
-                            {isEvaluated && (
-                                <div className="mt-6 flex flex-col items-center">
-                                    <p className={`text-lg font-bold mb-4 ${selectedAnswer === currentQuizQuestion.correctAnswer ? 'text-green-600' : 'text-red-600'}`}>
-                                        {selectedAnswer === currentQuizQuestion.correctAnswer ? 'Correct!' : 'Incorrect!'}
-                                    </p>
-                                    <Button onClick={handleNextQuestion} className="w-full sm:w-auto px-8">
-                                        {currentQuestionIndex < totalQuestions - 1 ? 'Next Question' : 'Finish Quiz'}
-                                    </Button>
+                            <>
+                                <div className="flex justify-between items-center mb-4">
+                                    <span className="text-sm font-semibold text-gray-500">Question {currentQuestionIndex + 1} of {totalQuestions}</span>
+                                    <span className="text-sm font-semibold text-brand-green">Score: {score}</span>
                                 </div>
-                            )}
-                        </>
+                                <h3 className="text-lg font-semibold text-gray-800 mb-4">{currentQuizQuestion.question}</h3>
+                                <div className="space-y-3">
+                                    {currentQuizQuestion.options.map(option => {
+                                        let btnClass = 'bg-white border-gray-300 hover:border-brand-yellow hover:bg-yellow-50 text-gray-800';
+
+                                        if (isEvaluated) {
+                                            if (option === currentQuizQuestion.correctAnswer) {
+                                                btnClass = 'bg-green-100 border-green-500 text-green-800 font-semibold';
+                                            } else if (option === selectedAnswer) {
+                                                btnClass = 'bg-red-100 border-red-500 text-red-800 font-semibold';
+                                            } else {
+                                                btnClass = 'bg-white border-gray-300 text-gray-500 opacity-60';
+                                            }
+                                        } else if (selectedAnswer === option) {
+                                            btnClass = 'bg-brand-yellow border-brand-brown font-semibold';
+                                        }
+
+                                        return (
+                                            <button
+                                                key={option}
+                                                onClick={() => handleAnswerSelect(option)}
+                                                disabled={isEvaluated}
+                                                className={`block w-full text-left p-3 rounded-lg border-2 transition-all duration-200 ${btnClass} ${isEvaluated ? 'cursor-default' : 'cursor-pointer'}`}
+                                            >
+                                                <div className="flex justify-between items-center">
+                                                    <span>{option}</span>
+                                                    {isEvaluated && option === currentQuizQuestion.correctAnswer && (
+                                                        <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
+                                                    )}
+                                                    {isEvaluated && option === selectedAnswer && option !== currentQuizQuestion.correctAnswer && (
+                                                        <svg className="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                                    )}
+                                                </div>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+
+                                {isEvaluated && (
+                                    <div className="mt-6 flex flex-col items-center">
+                                        <p className={`text-lg font-bold mb-4 ${selectedAnswer === currentQuizQuestion.correctAnswer ? 'text-green-600' : 'text-red-600'}`}>
+                                            {selectedAnswer === currentQuizQuestion.correctAnswer ? 'Correct!' : 'Incorrect!'}
+                                        </p>
+                                        <Button onClick={handleNextQuestion} className="w-full sm:w-auto px-8">
+                                            {currentQuestionIndex < totalQuestions - 1 ? 'Next Question' : 'Finish Quiz'}
+                                        </Button>
+                                    </div>
+                                )}
+                            </>
                         ) : (
                             <div className="text-center">
                                 <h3 className="text-2xl font-bold text-brand-green mb-2">Quiz Completed!</h3>
                                 <p className="text-xl font-semibold text-brand-brown mb-6">{resultMessage}</p>
-                                
+
                                 <div className="bg-gray-50 rounded-lg p-6 max-w-sm mx-auto mb-6 border border-gray-200">
                                     <div className="text-4xl font-bold text-brand-green mb-2">{score} / {totalQuestions} Correct</div>
                                     <div className="text-xl font-semibold text-gray-600 mb-6">{percentage}%</div>
-                                    
+
                                     <div className="space-y-2 text-left">
                                         <div className="flex justify-between border-b pb-2">
                                             <span className="text-gray-600">Correct:</span>
@@ -639,9 +639,9 @@ export const DiscussionBoardPage = () => (
 export const SupportDashboardPage = ({ issues, setIssues }: { issues: Issue[], setIssues: React.Dispatch<React.SetStateAction<Issue[]>> }) => {
     const [filterCategory, setFilterCategory] = useState<IssueCategory | 'ALL'>('ALL');
     const [filterStatus, setFilterStatus] = useState<IssueStatus | 'ALL'>('ALL');
-    
+
     const filteredIssues = useMemo(() => {
-        return issues.filter(issue => 
+        return issues.filter(issue =>
             (filterCategory === 'ALL' || issue.category === filterCategory) &&
             (filterStatus === 'ALL' || issue.status === filterStatus)
         );
@@ -692,8 +692,8 @@ export const SupportDashboardPage = ({ issues, setIssues }: { issues: Issue[], s
                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{issue.village}</td>
                                 <td className="px-6 py-4 whitespace-nowrap"><StatusBadge status={issue.status} /></td>
                                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                    <select 
-                                        value={issue.status} 
+                                    <select
+                                        value={issue.status}
                                         onChange={e => updateStatus(issue.id, e.target.value as IssueStatus)}
                                         className="border border-gray-300 rounded-md shadow-sm py-1 px-2 focus:outline-none focus:ring-brand-green focus:border-brand-green sm:text-sm"
                                     >
@@ -826,8 +826,8 @@ export const NoticeboardPage = () => {
 
     const filteredNotices = useMemo(() => {
         return MOCK_NOTICES.filter(notice => {
-            const matchesSearch = notice.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                                  notice.content.toLowerCase().includes(searchQuery.toLowerCase());
+            const matchesSearch = notice.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                notice.content.toLowerCase().includes(searchQuery.toLowerCase());
             const matchesCategory = selectedCategory === 'All' || notice.category === selectedCategory;
             return matchesSearch && matchesCategory;
         }).sort((a, b) => {
@@ -840,7 +840,7 @@ export const NoticeboardPage = () => {
     return (
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <h1 className="text-3xl font-bold text-center text-brand-brown mb-8">Digital Noticeboard</h1>
-            
+
             <div className="max-w-4xl mx-auto">
                 <div className="bg-white rounded-xl shadow-md p-6 mb-8">
                     <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
@@ -881,7 +881,7 @@ export const NoticeboardPage = () => {
                                     <p className="text-gray-600 line-clamp-2 mb-4">{notice.content}</p>
                                     <div className="flex justify-between items-center">
                                         <span className="text-sm font-medium text-gray-500">By: {notice.authority}</span>
-                                        <button 
+                                        <button
                                             onClick={() => setSelectedNotice(notice)}
                                             className="text-brand-green font-semibold hover:underline"
                                         >
@@ -902,7 +902,7 @@ export const NoticeboardPage = () => {
             {selectedNotice && (
                 <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
                     <div className="bg-white rounded-xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 relative">
-                        <button 
+                        <button
                             className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-3xl font-bold"
                             onClick={() => setSelectedNotice(null)}
                         >
@@ -934,9 +934,9 @@ export const NoticeboardPage = () => {
                         </div>
                         <div className="flex justify-end gap-4">
                             {selectedNotice.sourceUrl && (
-                                <a 
-                                    href={selectedNotice.sourceUrl} 
-                                    target="_blank" 
+                                <a
+                                    href={selectedNotice.sourceUrl}
+                                    target="_blank"
                                     rel="noopener noreferrer"
                                     className="bg-brand-brown hover:bg-brand-brown/90 text-white font-medium py-2 px-4 rounded-md transition-colors"
                                 >
